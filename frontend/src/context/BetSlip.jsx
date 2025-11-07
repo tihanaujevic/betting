@@ -5,8 +5,12 @@ const BetSlipContext = createContext();
 export function BetSlipProvider({ children }) {
   const [items, setItems] = useState([]);
 
-  function addSlipItem(match, odd) {
-    setItems(prev => [...prev, { match, odd }]);
+  function addToSlip({ match, odd }) {
+    // remove existing odd for same match
+    setItems(prev => {
+      const filtered = prev.filter(i => i.match._id !== match._id);
+      return [...filtered, { match, odd }];
+    });
   }
 
   function removeSlipIndex(i) {
@@ -18,11 +22,12 @@ export function BetSlipProvider({ children }) {
   }
 
   return (
-    <BetSlipContext.Provider value={{ items, addSlipItem, removeSlipIndex, clearSlip }}>
+    <BetSlipContext.Provider value={{ items, addToSlip, removeSlipIndex, clearSlip }}>
       {children}
     </BetSlipContext.Provider>
   );
 }
+
 
 export function useBetSlip() {
   return useContext(BetSlipContext);

@@ -14,3 +14,15 @@ Content-Type: application/json
 
 ### get top offers
 GET http://localhost:3001/api/match/top
+
+### bet
+POST http://localhost:3001/api/bet
+Content-Type: application/json
+
+{
+  "stake": 50,
+  "selections": [
+    "690e19a54a18fa16221d7bbb"
+  ]
+}
+
