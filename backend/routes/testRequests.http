@@ -1,1 +1,16 @@
+### get sports
 GET http://localhost:3001/api/sport
+
+### get wallet
+GET http://localhost:3001/api/wallet
+
+### Deposit 100 to wallet
+POST http://localhost:3001/api/wallet/deposit
+Content-Type: application/json
+
+{
+  "amount": 100
+}
+
+### get top offers
+GET http://localhost:3001/api/match/top
