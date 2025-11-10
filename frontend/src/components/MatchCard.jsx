@@ -28,11 +28,14 @@ export default function MatchCard({ match }) {
 
       <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
         {match.odds?.map(o => {
+
           const selected = o._id === selectedOddId;
+          const disabled = o.value == null || o.value < 1;
+
           return (
             <div
               key={o._id}
-              onClick={() => addToSlip({ match, odd: o })}
+              onClick={() => !disabled && addToSlip({ match, odd: o })}
               style={{
                 padding: "6px 8px",
                 borderRadius: 6,
@@ -40,8 +43,13 @@ export default function MatchCard({ match }) {
                 fontSize: 12,
                 minWidth: 40,
                 textAlign: "center",
-                cursor: "pointer",
-                background: selected ? "#e0f0ff" : "#fafafa"
+                cursor: disabled ? "not-allowed" : "pointer",
+                background: disabled
+                  ? "#ddd"
+                  : selected
+                  ? "#e0f0ff"
+                  : "#fafafa",
+                opacity: disabled ? 0.5 : 1
               }}
             >
               <div style={{ fontWeight: "bold" }}>{o.type}</div>

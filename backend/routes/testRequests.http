@@ -20,9 +20,11 @@ POST http://localhost:3001/api/bet
 Content-Type: application/json
 
 {
-  "stake": 50,
+  "stake": 10,
   "selections": [
-    "690e19a54a18fa16221d7bbb"
+    "6911c608c24ea4bddaa572b4"
   ]
 }
 
+### get matches by sport
+GET http://localhost:3001/api/match/sport/690cfa4565ed2652d6bb6954

@@ -1,5 +1,11 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #bababa;
+}
+
 #root {
-  max-width: 1280px;
+  max-width: 1156px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
@@ -39,4 +45,11 @@
 
 .read-the-docs {
   color: #888;
+}
+
+/* remove chrome / edge arrows */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }

@@ -15,6 +15,10 @@ export default function TopOffers() {
     load();
   }, []);
 
+  if (!matches || matches.length === 0) {
+    return <div style={{ marginTop: 20, color: "black" }}>No top offers currently</div>;
+  }
+
   return (
     <div style={{ display: "flex", gap: 20, flexWrap: "wrap", marginTop: 20 }}>
       {matches.map(m => (

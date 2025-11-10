@@ -1,4 +1,4 @@
-import { getTopOffersService } from "../services/match.js";
+import { getTopOffersService, getMatchesBySport } from "../services/match.js";
 
 export async function getTopOffersController(req, res) {
   try {
@@ -7,5 +7,18 @@ export async function getTopOffersController(req, res) {
   } catch (err) {
     console.error("getTopOffersController error:", err);
     return res.status(500).json({ error: "Server error" });
+  }
+}
+
+export async function listMatchesBySport(req, res) {
+  try {
+    const { sportId } = req.params;
+
+    const matches = await getMatchesBySport(sportId);
+    res.json(matches);
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: true, message: "Server error" });
   }
 }
