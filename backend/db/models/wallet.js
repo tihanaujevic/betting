@@ -7,6 +7,8 @@ const WalletSchema = new mongoose.Schema({
       type: { type: String, enum: ["deposit", "bet"], required: true },
       amount: { type: Number, required: true },
       date: { type: Date, default: Date.now },
+      details: { type: String },
+      betId: { type: mongoose.Schema.Types.ObjectId, ref: "Bet" }
     }
   ]
 });

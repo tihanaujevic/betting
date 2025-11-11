@@ -1,7 +1,13 @@
 import Wallet from "../db/models/wallet.js";
 
 export async function getWalletService() {
-  let wallet = await Wallet.findOne();
+  let wallet = await Wallet.findOne().populate({
+    path: "history.betId",
+    populate: {
+      path: "selections",
+      populate: { path: "matchId" }
+    }
+  });
   if (!wallet) {
     wallet = await Wallet.create({ balance: 0, history: [] });
   }

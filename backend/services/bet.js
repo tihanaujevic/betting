@@ -54,14 +54,6 @@ export async function placeBetService({ stake, selections }) {
     if (wallet.balance < stake) throw new Error("Insufficient balance");
     wallet.balance -= stake;
 
-    // history stores netStake as amount "used for bet"
-    wallet.history.push({
-        type: "bet",
-        amount: stake,
-        details: `Net stake ${netStake} on ${odds.length} matches`
-    });
-    await wallet.save();
-
     // payout calculation
     const possibleWin = totalOdds * netStake;
 
@@ -73,6 +65,15 @@ export async function placeBetService({ stake, selections }) {
         topOffer: topMatches.length === 1,
         selections
     });
+
+    // history stores netStake as amount "used for bet"
+    wallet.history.push({
+        type: "bet",
+        amount: stake,
+        details: `Net stake ${netStake} on ${odds.length} matches`,
+        betId: bet._id
+    });
+    await wallet.save();
 
     return bet;
 }
