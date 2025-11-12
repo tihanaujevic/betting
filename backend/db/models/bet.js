@@ -8,7 +8,8 @@ const betSchema = new mongoose.Schema({
   selections: [
     { type: mongoose.Schema.Types.ObjectId, ref: "Odd", required: true }
   ],
-  date: { type: Date, default: Date.now }
+  date: { type: Date, default: Date.now },
+  walletId: { type: mongoose.Schema.Types.ObjectId, ref: "Wallet", required: true },
 });
 
 export default mongoose.model("Bet", betSchema);

@@ -13,9 +13,4 @@ const MatchSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// virtual to display teams
-MatchSchema.virtual("title").get(function () {
-  return `${this.home} vs ${this.away}`;
-});
-
 export default mongoose.model("Match", MatchSchema);

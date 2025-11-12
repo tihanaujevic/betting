@@ -63,7 +63,8 @@ export async function placeBetService({ stake, selections }) {
         totalOdds,
         possibleWin: possibleWin,
         topOffer: topMatches.length === 1,
-        selections
+        selections,
+        walletId: wallet._id
     });
 
     // history stores netStake as amount "used for bet"

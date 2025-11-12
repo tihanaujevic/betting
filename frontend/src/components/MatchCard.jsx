@@ -26,7 +26,7 @@ export default function MatchCard({ match }) {
         {new Date(match.kickoff).toLocaleString()}
       </div>
 
-      <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap", justifyContent: "center" }}>
         {match.odds?.map(o => {
 
           const selected = o._id === selectedOddId;

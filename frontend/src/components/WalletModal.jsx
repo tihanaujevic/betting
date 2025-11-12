@@ -143,10 +143,10 @@ export default function WalletModal({ onClose }) {
                           justifyContent: "space-between",
                           alignItems: "center",
                           cursor:
-                            h.type === "bet" ? "pointer" : "default",
+                            h.type === "bet" || h.type ==="win" ? "pointer" : "default",
                         }}
                         onClick={() =>
-                          h.type === "bet" ? toggleExpand(i) : null
+                          (h.type === "bet" || h.type ==="win") ? toggleExpand(i) : null
                         }
                       >
                         <div>
@@ -165,7 +165,7 @@ export default function WalletModal({ onClose }) {
                       </div>
 
                       {/* Expandable bet details */}
-                      {h.type === "bet" && expanded[i] && h.betId && (
+                      {(h.type === "bet" || h.type === "win") && expanded[i] && h.betId && (
                         <div
                           style={{
                             marginTop: 6,
